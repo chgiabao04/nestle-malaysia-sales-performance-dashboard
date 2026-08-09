@@ -1,26 +1,30 @@
-# Nestlé Malaysia Sales Performance Dashboard
+# Nestlé Malaysia E-commerce Sales Performance Dashboard
 
 ## Project Overview
 
-This project analyzes the sales performance of **7 Nestlé Malaysia e-commerce shops** using Power BI.
+This project analyzes the e-commerce sales performance of **Nestlé Malaysia** using Power BI across multiple business dimensions.
 
-The dashboard was designed to provide a shop-level view of sales performance and help identify differences in **revenue contribution, basket size, conversion efficiency, product availability (ATP), and YoY growth**.
+The dashboard currently includes:
 
-The analysis focuses on three main questions:
+- **Shop Performance**
+- **Brand Performance**
 
-- How concentrated is revenue across shops?
-- What drives differences in Average Basket Size?
-- Is low conversion associated with product availability or potentially other factors?
+The project focuses on understanding differences in **revenue contribution, YoY growth, basket size, conversion efficiency, product availability, and brand portfolio positioning**.
 
-> **Data Privacy Note:** The public dataset in this repository is a **synthetic version** modeled after the structure and analytical patterns of a real-world e-commerce dataset. Values and identifiers have been modified for confidentiality.
+> **Data Privacy Note:**  
+> The public datasets in this repository are **synthetic versions** modeled after the structure and analytical patterns of real-world e-commerce data. Values and identifiers have been modified for confidentiality.
 
 ---
 
-## Dashboard
+## Dashboard Overview
 
-![Shop Performance Dashboard](images/Shop%20Ranking%20Sales%20Performance%20Dashboard.png)
+### 1. Shop Performance Dashboard
 
-The dashboard includes:
+![Shop Performance Dashboard](images/shop-performance-dashboard.png)
+
+The Shop Performance dashboard provides a shop-level view of performance across Nestlé Malaysia e-commerce shops.
+
+It includes:
 
 - Total Net Sales
 - Total Net Orders
@@ -29,36 +33,61 @@ The dashboard includes:
 - YoY Growth
 - Net Order Conversion Rate
 - 30-Day ATP Rate
-- Interactive Shop filtering
+- Interactive shop filtering
 - Tooltip analysis for Average Selling Price and Items per Order
+
+### 2. Brand Performance Dashboard
+
+![Brand Performance Dashboard](images/brand_ranking_dashboard.png)
+
+The Brand Performance dashboard evaluates the performance of Nestlé brands using:
+
+- Total Net Sales
+- Total Net Orders
+- Active Brands
+- Growing Brands
+- Net Sales by Brand
+- YoY Net Sales Growth by Brand
+- Brand Performance Matrix
+- Interactive brand filtering
+- Sales Contribution % tooltip
+
+The Brand Performance Matrix combines **Net Sales** and **YoY Sales Growth** to classify brands into:
+
+- **Leaders** — High Sales, Positive Growth
+- **Emerging** — Lower Sales, Positive Growth
+- **Watch** — Lower Sales, Negative Growth
+- **At Risk** — High Sales, Negative Growth
 
 ---
 
 ## Key Business Questions
 
-### 1. How is revenue distributed across shops?
+### Shop Performance
 
-The analysis evaluates each shop's contribution to total Net Sales to identify potential revenue concentration risk.
+1. How is revenue distributed across shops?
+2. What drives differences in Average Basket Size?
+3. Does high product availability translate into strong conversion?
 
-### 2. Why do some shops have lower basket sizes?
+### Brand Performance
 
-Average Basket Size is broken down using **Average Selling Price (ASP)** and **Items per Order** to understand whether differences are associated with product price or order quantity.
-
-### 3. Does high product availability lead to strong conversion?
-
-30-Day ATP Rate is compared with Net Order Conversion Rate to identify shops where high product availability does not translate into purchases.
+1. Which brands are the main revenue contributors?
+2. Which important brands are declining and may require attention?
+3. Which brands are positioned as Leaders, Emerging, Watch, or At Risk?
 
 ---
 
 ## Key Insights
 
-### 1. Revenue Concentration
+### Shop Performance
+
+#### 1. Revenue Concentration
 
 The top 2 shops contributed approximately **77.7% of total sales**, while the leading shop alone accounted for approximately **63%**.
 
 A scenario analysis showed that a **10% sales decline in the leading shop would represent approximately RM1.88M in revenue exposure**, highlighting the importance of monitoring revenue concentration.
 
-### 2. Basket Size Diagnosis
+#### 2. Basket Size Diagnosis
 
 The highest-revenue shop generated an Average Basket Size of approximately **RM63**.
 
@@ -68,13 +97,20 @@ Further analysis showed:
 - Items per Order: **2.75**
 - Average Basket Size: **RM63.29**
 
-This breakdown helps explain the relatively low basket value and suggests opportunities to investigate **higher-value product mix, upselling, and bundle strategies**.
+This breakdown suggests opportunities to investigate:
 
-### 3. High Availability but Low Conversion
+- Higher-value product mix
+- Upselling
+- Cross-selling
+- Bundle strategies
+
+#### 3. High Availability but Low Conversion
 
 One shop maintained approximately **99% product availability (ATP)** while achieving only **0.11% Net Order Conversion Rate**.
 
-This suggests that product availability is unlikely to be the primary constraint. Further investigation should focus on factors such as:
+This suggests that product availability is unlikely to be the primary constraint.
+
+Further investigation should focus on:
 
 - Pricing competitiveness
 - Traffic quality
@@ -84,90 +120,55 @@ This suggests that product availability is unlikely to be the primary constraint
 
 ---
 
-## Business Recommendations
+### Brand Performance
 
-Based on the analysis:
+#### 1. Revenue Concentration by Brand
 
-1. **Monitor revenue concentration** and reduce dependency on the leading shops by developing growth opportunities across smaller shops.
-2. **Test upselling and bundle strategies** for shops with relatively low basket value to increase revenue per order.
-3. **Investigate non-inventory conversion drivers** for shops with high ATP but weak conversion, particularly pricing, traffic quality, and listing performance.
+Nestlé, Nescafé, and Milo are the largest revenue contributors in the portfolio, with a significant gap between these brands and the remaining portfolio.
+
+The Net Sales by Brand chart also includes **Sales Contribution %** in the tooltip to show each brand's share of total portfolio revenue.
+
+#### 2. Core Brand Risk
+
+Nescafé remains one of the largest revenue contributors but recorded approximately **-22.5% YoY Net Sales Growth**, making it an important brand to monitor.
+
+Maggi also recorded negative YoY growth, while Purina remained broadly flat.
+
+#### 3. Brand Portfolio Positioning
+
+The Brand Performance Matrix highlights different portfolio positions:
+
+- **Nestlé and Milo** combine high sales with positive growth and are positioned as **Leaders**.
+- **Nescafé** combines high sales with negative growth and is positioned as **At Risk**.
+- **Friskies and Kit Kat** show strong YoY growth from smaller sales bases and are positioned as **Emerging** brands.
+- **Maggi** falls into the **Watch** segment due to lower sales and negative growth.
 
 ---
 
-## Power BI Features & DAX
+## Business Recommendations
 
-The dashboard uses Power BI for data modeling, visualization, and interactive analysis.
+### Shop-Level Recommendations
 
-### Average Basket Size
+1. **Monitor revenue concentration** and reduce excessive dependency on the leading shops by developing growth opportunities across smaller shops.
+2. **Test upselling, cross-selling, and bundle strategies** for shops with relatively low basket value.
+3. **Investigate non-inventory conversion drivers** for shops with high ATP but weak conversion, particularly pricing, traffic quality, listing quality, promotions, and assortment.
 
-```DAX
-Avg Basket Size =
-DIVIDE(
-    SUM('Shop Ranking'[Net Sales(RM)]),
-    SUM('Shop Ranking'[Net Orders])
-)
-```
+### Brand-Level Recommendations
 
-### Dynamic YoY Growth
-
-Dynamic DAX measures were used to display YoY growth when an individual shop is selected while keeping the growth indicator hidden at the overall level.
-
-Example logic:
-
-```DAX
-Sales Growth Display =
-IF(
-    HASONEVALUE('Shop Ranking'[Shop Name]),
-    SELECTEDVALUE('Shop Ranking'[Net Sales(RM) Growth]),
-    BLANK()
-)
-```
-
-Similar measures were implemented for Orders, Units Sold, and Basket Size growth.
+1. **Investigate the drivers behind Nescafé's negative YoY sales growth**, given its importance to the portfolio.
+2. **Continue supporting strong-performing brands such as Nestlé and Milo**, which combine scale with positive growth.
+3. **Monitor and evaluate smaller fast-growing brands such as Friskies and Kit Kat** for potential scaling opportunities.
+4. **Review Watch-segment brands such as Maggi** before increasing commercial investment.
 
 ---
 
 ## Tools & Skills
 
 - **Power BI** — Dashboard development and interactive visualization
-- **DAX** — KPI calculations and dynamic YoY growth measures
+- **DAX** — KPI calculations and analytical measures
 - **Excel** — Source data preparation and validation
-- **Business Analysis** — Revenue concentration, basket-size diagnosis, conversion and availability analysis
-- **Data Visualization** — KPI cards, ranked bar charts, slicers, conditional highlighting, and tooltips
-
----
-
-## Repository Structure
-
-```text
-nestle-malaysia-sales-performance-dashboard/
-│
-├── README.md
-├── Shop_Ranking_SYNTHETIC.xlsx
-│
-├── images/
-│   └── Shop Ranking Sales Performance Dashboard.pdf
-│   
-└── Shop Ranking Sales Performance Dashboard.pbix
-```
-
----
-
-## Dataset
-
-The analysis is performed at the **shop level**, covering 7 e-commerce shops and metrics including:
-
-- Net Sales
-- Net Orders
-- Net Units Sold
-- Average Basket Size
-- Average Selling Price
-- Items per Order
-- Net Order Conversion Rate
-- ATP Rate
-- YoY Growth
-
-The dataset published in this repository is **synthetic and intended for portfolio demonstration only**.
+- **Business Analysis** — Revenue concentration, basket-size diagnosis, growth analysis, conversion analysis, and brand portfolio positioning
+- **Data Visualization** — KPI cards, ranked bar charts, scatter plots, slicers, conditional formatting, tooltips, and performance matrices
 
 ---
 

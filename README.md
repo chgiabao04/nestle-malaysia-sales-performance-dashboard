@@ -20,7 +20,7 @@ The project focuses on understanding differences in **revenue contribution, YoY 
 
 ### 1. Shop Performance Dashboard
 
-![Shop Performance Dashboard](images/shop-performance-dashboard.png)
+![Shop Performance Dashboard](images/Shop%20Ranking%20Sales%20Performance%20Dashboard.png)
 
 The Shop Performance dashboard provides a shop-level view of performance across Nestlé Malaysia e-commerce shops.
 
